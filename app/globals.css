@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0A0A0A;
+  color: #EDEAE2;
+}
+
+::selection {
+  background: #6E6BF4;
+  color: #0A0A0A;
+}
+
+/* Focus visibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #6E6BF4;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #9C99E8;
+}
+
+.commit-chip {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  color: #D9A24B;
+}
+
+/* Signature element: the seam-diff divider.
+   A dashed stitch line that doubles as a git diff gutter —
+   plus marks in thread-amber, minus marks in charcoal-moss. */
+.seam-diff {
+  position: relative;
+  height: 1px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(237, 234, 226, 0.18) 0px,
+    rgba(237, 234, 226, 0.18) 6px,
+    transparent 6px,
+    transparent 13px
+  );
+}
+
+.seam-diff::before,
+.seam-diff::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  transform: translateY(-50%);
+  border-radius: 1px;
+}
+
+.seam-diff::before {
+  left: calc(50% - 220px);
+  background: #D9A24B;
+}
+
+.seam-diff::after {
+  left: calc(50% + 213px);
+  background: #5C7A5E;
+}
+
+@media (max-width: 640px) {
+  .seam-diff::before {
+    left: 12%;
+  }
+  .seam-diff::after {
+    left: 84%;
+  }
+}
+
+.knit-texture {
+  background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.035) 1px, transparent 0);
+  background-size: 14px 14px;
+}
+
+.card-raised {
+  background: #141414;
+  border: 1px solid #26262A;
+  box-shadow: 0 1px 0 0 rgba(255,255,255,0.04) inset, 0 12px 40px -12px rgba(0,0,0,0.6);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
